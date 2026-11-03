@@ -6,15 +6,15 @@ A hands-on IT support, systems administration, and security lab portfolio. This 
 
 | Area | Status | Scope |
 | --- | --- | --- |
-| [Enterprise IT Support](enterprise-it-support/) | In progress | Windows Server 2025 lab; first domain controller promoted; DC DNS checks passed; client join pending |
+| [Enterprise IT Support](enterprise-it-support/) | In progress | Windows Server 2025 AD/DNS; Windows 11 domain client; OU, group, and share access checks completed; Phase 6 GPO pending |
 | [Linux Administration](linux-administration/) | In progress — Phase 1 complete | Ubuntu Server VM, networking, SSH key login, and package updates; [progress log](linux-administration/PROGRESS.md) |
 | [SOC / SIEM Lab](soc-siem-lab/) | Planned | Security monitoring and investigation exercises |
 
-## Verified lab setup
+## Lab setup and user-confirmed progress
 
 VirtualBox runs **DC01**, a Windows Server 2025 Standard Evaluation (Desktop Experience) VM with **4 GB RAM**, **2 CPUs**, and a **60 GB dynamic VDI**. Its NAT adapter has **10.0.2.15**; internal **Ethernet 2** has **192.168.100.10/24**. The AD DS role is installed, and DC01 was promoted into the **corp.example.test** forest. The user confirmed domain sign-in and running NTDS, DNS, and Netlogon services.
 
-AD domain and controller identity, services, AD locator SRV, the internal DC01 host record, and external DNS resolution were checked. After a restart on 2026-10-27, DC01 passed the Advertising test; a direct DNS query returned only 192.168.100.10; and NETLOGON and SYSVOL shares were present. The user reported Windows Update was handled. The Windows 11 domain join remains pending. See the [dated progress log](enterprise-it-support/PROGRESS.md).
+AD domain and controller identity, services, AD locator SRV, the internal DC01 host record, and external DNS resolution were checked. After a restart on 2026-10-27, DC01 passed the Advertising test; a direct DNS query returned only 192.168.100.10; and NETLOGON and SYSVOL shares were present. The user reported Windows Update was handled. The user confirms that **WIN11-CLIENT01** joined **corp.example.test**, reached AD DNS, and signed in as the domain user Alice. **Employees** and nested **IT** OUs, the **IT-Staff** global security group, and an **IT** share on DC01 are configured. Alice could create and save a test file from the client; Bob was denied access. A **Workstations** OU exists; moving the client into it has not been confirmed. **Phase 6 Group Policy remains pending.** These newer results are user confirmations; supporting screenshots or command output are not committed. See the [dated progress log](enterprise-it-support/PROGRESS.md).
 
 ## Repository layout
 
@@ -29,4 +29,4 @@ AD domain and controller identity, services, AD locator SRV, the internal DC01 h
 
 ## Documentation standard
 
-Only completed, verified steps are recorded as completed. Planned steps remain labeled as planned until tested and documented. Do not commit credentials, private keys, tokens, or sensitive lab data. Review screenshots and command output before publishing them.
+Completed items are labeled by their evidence source; later Windows client and access-control milestones are user-confirmed without repository evidence. Planned steps remain labeled as planned until tested and documented. Do not commit credentials, private keys, tokens, or sensitive lab data. Review screenshots and command output before publishing them.

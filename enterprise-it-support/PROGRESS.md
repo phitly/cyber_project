@@ -1,8 +1,8 @@
 # Enterprise IT Support & Hybrid Identity Lab — Progress Log
 
-Last updated: 2026-10-27
+Last updated: 2026-11-03
 
-This log records the lab state reported and confirmed through 2026-10-26. **Verified** means the user confirmed the configuration or result during setup; it does not imply that command output or screenshots have been committed. **Pending** means a result has not yet been supplied or a task has not yet been completed. No passwords, recovery keys, tokens, or other secrets are recorded here.
+This log preserves dated setup notes and records later user-confirmed milestones. **Observed output** identifies results whose command output was shared in chat. **User-confirmed** identifies results reported by the user without new command output or screenshots committed to this repository. Historical headings use **verified** for user-confirmed configuration and, where quoted, observed command output; they do not imply committed screenshots. **Pending** identifies work not yet confirmed complete. No passwords, recovery keys, tokens, or other secrets are recorded here.
 
 ## Dated checkpoints
 
@@ -37,7 +37,7 @@ This log records the lab state reported and confirmed through 2026-10-26. **Veri
 - `net share` showed both **NETLOGON** and **SYSVOL**.
 - `dcdiag /test:DNS /DnsRecordRegistration` passed its main DNS test. It warned about the DHCP NAT adapter and missing A registrations on that adapter; DNS registration is intentionally disabled there.
 
-## Remaining checks before the Windows 11 domain join
+## Planned checks as of 2026-10-27 (historical)
 
 1. If a complete AD inventory is needed, capture the properties not included in the selections above:
    ```powershell
@@ -46,13 +46,30 @@ This log records the lab state reported and confirmed through 2026-10-26. **Veri
    ```
 2. Confirm the Windows 11 client can reach **192.168.100.10** and resolve the DC locator SRV record through that DNS server. The client join and OUs, users, groups, and GPOs remain pending.
 
-## Next phases
+## Planned next phases as of 2026-10-27 (historical)
 
-- **Windows 11 client — pending:** attach it to **Enterprise-Lab**, set its DNS server to **192.168.100.10**, verify DC discovery, then join **corp.example.test** and record the result. On the client, after connectivity and DNS checks:
+- **Windows 11 client — pending at that checkpoint:** attach it to **Enterprise-Lab**, set its DNS server to **192.168.100.10**, verify DC discovery, then join **corp.example.test** and record the result. On the client, after connectivity and DNS checks:
   ```powershell
   Resolve-DnsName _ldap._tcp.dc._msdcs.corp.example.test -Server 192.168.100.10 -Type SRV
   Add-Computer -DomainName corp.example.test -Credential (Get-Credential 'CORP\Administrator') -Restart
   ```
   Enter credentials only in the secure prompt; never commit them.
-- **Directory structure and policy — pending:** design and create OUs, users, groups, and GPOs; test and document each result.
+- **Directory structure and policy — pending at that checkpoint:** design and create OUs, users, groups, and GPOs; test and document each result.
 - Update this log after each phase with the date, commands run, observed results, and redacted evidence. Do not publish passwords or secrets.
+
+## Current Enterprise IT Support status — user-confirmed by 2026-11-03
+
+The following milestones were reported by the user after the 2026-10-27 checkpoint. Their exact completion dates were not recorded. No new screenshots or command transcripts for these milestones are committed here.
+
+- **Windows 11 domain client:** **WIN11-CLIENT01** successfully joined **corp.example.test**. AD DNS connectivity and a domain sign-in as **Alice** were confirmed by the user.
+- **Active Directory organization:** Created the **Employees** OU and an **IT** OU nested beneath it. Created **Alice Johnson** and **Bob Smith**. Alice is a member of the **IT-Staff** global security group; Bob is not.
+- **IT share and permissions:** Created `C:\CompanyShares\IT` on DC01 and shared it as `\\DC01\IT`. **IT-Staff** has **NTFS Modify** and **SMB Change/Read** permissions.
+- **Access test:** From the Windows 11 client, Alice successfully created and saved `Alice-Test.txt` in the IT share. Bob received **Access Denied** when attempting access. These outcomes are user-confirmed; no file or permission listing has been captured in this repository.
+- **Workstation organization:** Created the **Workstations** OU. Moving **WIN11-CLIENT01** into that OU is **unconfirmed**.
+- **Phase 6 — Group Policy:** No GPO has been configured or tested yet.
+
+### Next checkpoint
+
+1. Confirm the **WIN11-CLIENT01** computer object is inside the **Workstations** OU; move it there if needed.
+2. Configure the first workstation GPO in Phase 6, then record the policy settings, scope, and observed client result.
+3. Add redacted evidence when available. Do not commit credentials, private keys, or sensitive data.
