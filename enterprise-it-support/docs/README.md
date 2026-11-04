@@ -20,4 +20,12 @@ See the [dated progress log](../PROGRESS.md) for checkpoints, exact verification
 
 ## Pending verification and work
 
-`dcdiag /test:DNS /DnsRecordRegistration` passed its main DNS test with warnings for the intentionally unregistered DHCP NAT adapter. Remaining AD properties, the specific external DNS resolution path, Windows 11 domain join, and OUs/users/groups/GPOs are not yet documented as complete.
+`dcdiag /test:DNS /DnsRecordRegistration` passed its main DNS test with warnings for the intentionally unregistered DHCP NAT adapter. Remaining AD properties and the specific external DNS resolution path remain unverified. The [progress log](../PROGRESS.md) records later user-confirmed Windows 11 domain join, OU/user/group creation, and IT share access checks through 2026-11-03; supporting screenshots or command transcripts for those milestones are not committed. Moving the client into the Workstations OU is unconfirmed, and Phase 6 GPO configuration/testing remains pending.
+
+## GLPI help desk / ITSM — PLANNED
+
+**GLPI installation and integration: PLANNED. Ticket simulations: PLANNED (15 tickets).** No GLPI deployment, integration, or completed ticket simulations have been verified.
+
+The Enterprise IT Support & Active Directory Lab will use GLPI as its IT help desk / IT service management (ITSM) ticketing platform. After installation and integration, 15 realistic help desk tickets will be managed in GLPI across identity/access, file sharing, networking/DNS, Group Policy, and Windows troubleshooting.
+
+Each ticket will follow the lifecycle **intake → prioritization → investigation → resolution → verification → documentation**. Planned records will capture the reported symptoms and impact, priority, investigation steps and evidence, resolution, verification results, and final documentation. Existing lab configuration and access checks are prerequisites; they do not count as completed GLPI ticket simulations.

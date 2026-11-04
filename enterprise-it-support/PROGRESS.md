@@ -73,3 +73,7 @@ The following milestones were reported by the user after the 2026-10-27 checkpoi
 1. Confirm the **WIN11-CLIENT01** computer object is inside the **Workstations** OU; move it there if needed.
 2. Configure the first workstation GPO in Phase 6, then record the policy settings, scope, and observed client result.
 3. Add redacted evidence when available. Do not commit credentials, private keys, or sensitive data.
+
+## 2026-11-03 — GLPI scope update (PLANNED)
+
+GLPI is the planned help desk / ITSM platform for the Enterprise IT Support & Active Directory Lab. Installation/integration and all 15 realistic ticket simulations remain **PLANNED**; no completion is claimed. Tickets will cover identity/access, file sharing, networking/DNS, Group Policy, and Windows troubleshooting using intake → prioritization → investigation → resolution → verification → documentation. See the [project overview](README.md#glpi-help-desk--itsm--planned) for the workflow and planned records. Existing verified and user-confirmed milestones above retain their original evidence status.
