@@ -20,12 +20,14 @@ See the [dated progress log](../PROGRESS.md) for checkpoints, exact verification
 
 ## Pending verification and work
 
-`dcdiag /test:DNS /DnsRecordRegistration` passed its main DNS test with warnings for the intentionally unregistered DHCP NAT adapter. Remaining AD properties and the specific external DNS resolution path remain unverified. The [progress log](../PROGRESS.md) records later user-confirmed Windows 11 domain join, OU/user/group creation, and IT share access checks through 2026-11-03; supporting screenshots or command transcripts for those milestones are not committed. Moving the client into the Workstations OU is unconfirmed, and Phase 6 GPO configuration/testing remains pending.
+`dcdiag /test:DNS /DnsRecordRegistration` passed its main DNS test with warnings for the intentionally unregistered DHCP NAT adapter. Remaining AD properties and the specific external DNS resolution path remain unverified. The [progress log](../PROGRESS.md) records later user-confirmed Windows 11 domain join, OU/user/group creation, and IT share access checks through 2026-11-03; supporting screenshots or command transcripts for those milestones are not committed. The Workstations OU exists, and the 10-minute inactivity lock GPO was verified on the client.
 
-## GLPI help desk / ITSM — PLANNED
+## GLPI help desk / ITSM
 
-**GLPI installation and integration: PLANNED. Ticket simulations: PLANNED (15 tickets).** No GLPI deployment, integration, or completed ticket simulations have been verified.
+- **Deployed:** Ubuntu Server 24.04.5 VM **GLPI-SERVER**, with NAT and the **Enterprise-Lab** network at **192.168.100.30**.
+- **Setup complete:** SSH access, Docker and Compose, **GLPI 12.0.1** with **MariaDB**, and database setup through the command line.
+- **Verified:** GLPI web login from **WIN11-CLIENT01**.
+- **Next:** Change the default GLPI administrator password (not yet confirmed), then configure the help desk.
+- **Tickets:** 15 simulations and their documentation remain unfinished. Bob's login ticket has started and is unresolved.
 
-The Enterprise IT Support & Active Directory Lab will use GLPI as its IT help desk / IT service management (ITSM) ticketing platform. After installation and integration, 15 realistic help desk tickets will be managed in GLPI across identity/access, file sharing, networking/DNS, Group Policy, and Windows troubleshooting.
-
-Each ticket will follow the lifecycle **intake → prioritization → investigation → resolution → verification → documentation**. Planned records will capture the reported symptoms and impact, priority, investigation steps and evidence, resolution, verification results, and final documentation. Existing lab configuration and access checks are prerequisites; they do not count as completed GLPI ticket simulations.
+These milestones are user-confirmed; new screenshots or command transcripts are not committed. GLPI domain integration has not been confirmed. Keep passwords and `.env` secrets out of GitHub.

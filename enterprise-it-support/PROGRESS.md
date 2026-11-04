@@ -57,7 +57,7 @@ This log preserves dated setup notes and records later user-confirmed milestones
 - **Directory structure and policy — pending at that checkpoint:** design and create OUs, users, groups, and GPOs; test and document each result.
 - Update this log after each phase with the date, commands run, observed results, and redacted evidence. Do not publish passwords or secrets.
 
-## Current Enterprise IT Support status — user-confirmed by 2026-11-03
+## Earlier Enterprise IT Support checkpoint — user-confirmed by 2026-11-03
 
 The following milestones were reported by the user after the 2026-10-27 checkpoint. Their exact completion dates were not recorded. No new screenshots or command transcripts for these milestones are committed here.
 
@@ -68,12 +68,32 @@ The following milestones were reported by the user after the 2026-10-27 checkpoi
 - **Workstation organization:** Created the **Workstations** OU. Moving **WIN11-CLIENT01** into that OU is **unconfirmed**.
 - **Phase 6 — Group Policy:** No GPO has been configured or tested yet.
 
-### Next checkpoint
+### Next steps at that checkpoint (historical)
 
 1. Confirm the **WIN11-CLIENT01** computer object is inside the **Workstations** OU; move it there if needed.
 2. Configure the first workstation GPO in Phase 6, then record the policy settings, scope, and observed client result.
 3. Add redacted evidence when available. Do not commit credentials, private keys, or sensitive data.
 
-## 2026-11-03 — GLPI scope update (PLANNED)
+## 2026-11-03 — Earlier GLPI scope update (historical plan)
 
-GLPI is the planned help desk / ITSM platform for the Enterprise IT Support & Active Directory Lab. Installation/integration and all 15 realistic ticket simulations remain **PLANNED**; no completion is claimed. Tickets will cover identity/access, file sharing, networking/DNS, Group Policy, and Windows troubleshooting using intake → prioritization → investigation → resolution → verification → documentation. See the [project overview](README.md#glpi-help-desk--itsm--planned) for the workflow and planned records. Existing verified and user-confirmed milestones above retain their original evidence status.
+GLPI is the planned help desk / ITSM platform for the Enterprise IT Support & Active Directory Lab. Installation/integration and all 15 realistic ticket simulations remain **PLANNED**; no completion is claimed. Tickets will cover identity/access, file sharing, networking/DNS, Group Policy, and Windows troubleshooting using intake → prioritization → investigation → resolution → verification → documentation. See the [project overview](README.md#glpi-help-desk--itsm) for the workflow and planned records. Existing verified and user-confirmed milestones above retain their original evidence status.
+
+## 2026-11-03 — Foundation to GLPI: latest checkpoint
+
+User-confirmed milestones below supersede the earlier pending statuses. No new screenshots or command transcripts are committed.
+
+- **Domain foundation:** DC01 runs Windows Server 2025 with AD DS and DNS for **corp.example.test**.
+- **Windows client:** WIN11-CLIENT01 joined the domain; connectivity and Alice's domain sign-in were verified.
+- **Users and shared folder:** Alice and Bob accounts and the IT-Staff security group were created. IT folder permissions were verified: Alice could save a file; Bob was denied access.
+- **Workstation policy:** Workstations OU created; the **10-minute inactivity lock GPO** was verified on the client.
+- **GLPI server:** Ubuntu Server **24.04.5** VM **GLPI-SERVER** uses NAT plus **Enterprise-Lab**, with lab address **192.168.100.30**. SSH access is working.
+- **Ticketing platform:** Docker/Compose, **GLPI 12.0.1**, and **MariaDB** deployed. Database setup through the command line completed; GLPI web login from **WIN11-CLIENT01** verified.
+
+### Next steps
+
+1. Change the default GLPI administrator password; completion is **not yet confirmed**.
+2. Configure the help desk.
+3. Continue Bob's login ticket, which is **started but unresolved**.
+4. Simulate and document **15 tickets**; this work is **not yet completed**.
+
+For each ticket, record the issue, checks, fix, and verification before marking it resolved. GLPI domain integration remains unconfirmed. Never commit passwords or `.env` secrets.

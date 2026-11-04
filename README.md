@@ -1,12 +1,12 @@
 # Cyber Project
 
-A hands-on IT support, systems administration, and security lab portfolio. The Enterprise IT Support & Active Directory Lab plans to use **GLPI** for 15 realistic help desk ticket simulations. GLPI installation/integration and ticket simulations are **PLANNED**. This repository records completed configuration separately from planned work so each project reflects its actual state.
+A hands-on IT support, systems administration, and security lab portfolio. The Enterprise IT Support & Active Directory Lab now has **GLPI** deployed. Help desk setup and 15 ticket simulations are next. This repository records completed configuration separately from planned work so each project reflects its actual state.
 
 ## Current status
 
 | Area | Status | Scope |
 | --- | --- | --- |
-| [Enterprise IT Support](enterprise-it-support/) | In progress | Windows Server 2025 AD/DNS; Windows 11 domain client; OU, group, and share access checks completed; Phase 6 GPO pending; GLPI installation/integration and 15 ticket simulations PLANNED |
+| [Enterprise IT Support](enterprise-it-support/) | In progress | Windows Server 2025 AD/DNS; Windows 11 domain client; OU, group, and share access checks completed; 10-minute inactivity lock GPO verified; GLPI deployed; help desk setup and 15 ticket simulations pending |
 | [Linux Administration](linux-administration/) | In progress — Phase 1 complete | Ubuntu Server VM, networking, SSH key login, and package updates; [progress log](linux-administration/PROGRESS.md) |
 | [SOC / SIEM Lab](soc-siem-lab/) | Planned | Security monitoring and investigation exercises |
 
@@ -14,15 +14,17 @@ A hands-on IT support, systems administration, and security lab portfolio. The E
 
 VirtualBox runs **DC01**, a Windows Server 2025 Standard Evaluation (Desktop Experience) VM with **4 GB RAM**, **2 CPUs**, and a **60 GB dynamic VDI**. Its NAT adapter has **10.0.2.15**; internal **Ethernet 2** has **192.168.100.10/24**. The AD DS role is installed, and DC01 was promoted into the **corp.example.test** forest. The user confirmed domain sign-in and running NTDS, DNS, and Netlogon services.
 
-AD domain and controller identity, services, AD locator SRV, the internal DC01 host record, and external DNS resolution were checked. After a restart on 2026-10-27, DC01 passed the Advertising test; a direct DNS query returned only 192.168.100.10; and NETLOGON and SYSVOL shares were present. The user reported Windows Update was handled. The user confirms that **WIN11-CLIENT01** joined **corp.example.test**, reached AD DNS, and signed in as the domain user Alice. **Employees** and nested **IT** OUs, the **IT-Staff** global security group, and an **IT** share on DC01 are configured. Alice could create and save a test file from the client; Bob was denied access. A **Workstations** OU exists; moving the client into it has not been confirmed. **Phase 6 Group Policy remains pending.** These newer results are user confirmations; supporting screenshots or command output are not committed. See the [dated progress log](enterprise-it-support/PROGRESS.md).
+AD domain and controller identity, services, AD locator SRV, the internal DC01 host record, and external DNS resolution were checked. After a restart on 2026-10-27, DC01 passed the Advertising test; a direct DNS query returned only 192.168.100.10; and NETLOGON and SYSVOL shares were present. The user reported Windows Update was handled. The user confirms that **WIN11-CLIENT01** joined **corp.example.test**, reached AD DNS, and signed in as the domain user Alice. **Employees** and nested **IT** OUs, the **IT-Staff** global security group, and an **IT** share on DC01 are configured. Alice could create and save a test file from the client; Bob was denied access. A **Workstations** OU exists, and the **10-minute inactivity lock GPO** was verified on the client. These newer results are user confirmations; supporting screenshots or command output are not committed. See the [dated progress log](enterprise-it-support/PROGRESS.md).
 
-## GLPI help desk / ITSM — PLANNED
+## GLPI help desk / ITSM
 
-**GLPI installation and integration: PLANNED. Ticket simulations: PLANNED (15 tickets).** No GLPI deployment, integration, or completed ticket simulations have been verified.
+- **Deployed:** Ubuntu Server 24.04.5 VM **GLPI-SERVER**, with NAT and the **Enterprise-Lab** network at **192.168.100.30**.
+- **Setup complete:** SSH access, Docker and Compose, **GLPI 12.0.1** with **MariaDB**, and database setup through the command line.
+- **Verified:** GLPI web login from **WIN11-CLIENT01**.
+- **Next:** Change the default GLPI administrator password (not yet confirmed), then configure the help desk.
+- **Tickets:** 15 simulations and their documentation remain unfinished. Bob's login ticket has started and is unresolved.
 
-The Enterprise IT Support & Active Directory Lab will use GLPI as its IT help desk / IT service management (ITSM) ticketing platform. After installation and integration, 15 realistic help desk tickets will be managed in GLPI across identity/access, file sharing, networking/DNS, Group Policy, and Windows troubleshooting.
-
-Each ticket will follow the lifecycle **intake → prioritization → investigation → resolution → verification → documentation**. Planned records will capture the reported symptoms and impact, priority, investigation steps and evidence, resolution, verification results, and final documentation. Existing lab configuration and access checks are prerequisites; they do not count as completed GLPI ticket simulations.
+These milestones are user-confirmed; new screenshots or command transcripts are not committed. GLPI domain integration has not been confirmed. Keep passwords and `.env` secrets out of GitHub.
 
 ## Repository layout
 
