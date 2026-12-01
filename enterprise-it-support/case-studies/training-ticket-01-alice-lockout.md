@@ -26,6 +26,8 @@ The reproduced lockout followed three intentionally invalid sign-in attempts und
 ## Resolution
 
 Opened **Active Directory Users and Computers > Alice Johnson > Properties > Account** and unlocked the account. **No password reset was performed.**
+<img width="711" height="429" alt="Screenshot 2026-12-01 140321" src="https://github.com/user-attachments/assets/7931bd27-e0dd-43cd-a99c-7d15314ce0c7" />
+
 
 ## Validation
 
