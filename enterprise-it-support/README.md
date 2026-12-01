@@ -11,7 +11,6 @@ A Windows domain and help desk lab for practicing identity, access, workstation 
 | Group Policy | Created a Workstations OU and verified a 10-minute inactivity lock on the client. |
 | Help desk | Installed GLPI 12.0.1 with Docker Compose and MariaDB. Verified GLPI web login from the Windows 11 client. |
 
-[Lab milestones and verification notes](milestones.md) include the AD/DNS checks and identify which results came from lab reports.
 
 ## Help desk case studies
 
