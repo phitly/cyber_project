@@ -19,6 +19,7 @@ A Windows domain and help desk lab for practicing identity, access, workstation 
 | Case | Status | Result or next step |
 | --- | --- | --- |
 | [INC-001 · Domain login issue](case-studies/INC-001.md) | Login verified | The lab user successfully signed in on the Windows 11 client. |
+| [Training Ticket 01 · Alice Johnson Account Locked Out](case-studies/training-ticket-01-alice-lockout.md) | Technical exercise complete; screenshots pending | GLPI #2: intentional lockout reproduced, account unlocked, and existing-password login confirmed. Formal Solved status unconfirmed. |
 | INC-002 · Shared folder access denied | Planned | Check AD group membership, SMB share permissions, and NTFS permissions before retesting access. |
 
-The remaining simulations in the 15-ticket series are planned. Future cases will record the symptom, checks, fix, and verification, with redacted screenshots or command output when available. Keep credentials, private keys, tokens, and environment files out of the repository.
+**Training technical progress: 1/15.** Alice's training Ticket 01 is separate from the older INC-001 login case. The remaining training simulations are planned; case numbers and GLPI ticket numbers are independent. Future cases will record the symptom, checks, fix, and verification, with redacted screenshots or command output when available. Keep credentials, private keys, tokens, and environment files out of the repository.
