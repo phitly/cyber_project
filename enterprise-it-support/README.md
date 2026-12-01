@@ -2,7 +2,6 @@
 
 A Windows domain and help desk lab for practicing identity, access, workstation policy, and incident troubleshooting.
 
-## Completed lab milestones
 
 | Area | Result |
 | --- | --- |
